@@ -1,10 +1,9 @@
 
-import { useFocusEffect } from "expo-router"; // expo-router export edir
-import React, { useState, useCallback } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { deleteNote, getNotes, Note } from "../../../../db/notes";
 import { Ionicons } from "@expo/vector-icons";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router"; // expo-router export edir
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { deleteNote, getNotes, Note } from "../../../../db/notes";
 
 export default function NoteDetailModal() {
   const { id } = useLocalSearchParams();
@@ -82,7 +81,7 @@ export default function NoteDetailModal() {
           style={styles.editBtn}
           onPress={() =>
             router.push({
-              pathname: "/(main)/notes/screens/EditNotesScreen",
+              pathname: "/(main)/screens/notes/EditNotesScreen",
               params: { id: note.id },
             })
           }

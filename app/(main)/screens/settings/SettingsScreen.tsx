@@ -1,9 +1,9 @@
 
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Switch, Alert } from 'react-native';
-import { useUser } from '../../../contexts/UserContext';
-import { useSettings } from '../../../contexts/SettingsContext';
-import { strings } from '../../../constants/strings';
+import { useUser } from '../../../../contexts/UserContext';
+import { useSettings } from '../../../../contexts/SettingsContext';
+import { strings } from '../../../../constants/strings';
 
 export default function SettingsScreen() {
   const { logout } = useUser();

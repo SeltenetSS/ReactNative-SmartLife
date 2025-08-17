@@ -14,10 +14,10 @@ import { useUser } from '../../contexts/UserContext';
 import { useRouter } from 'expo-router';
 
 const COLORS = {
-  primary: '#3B82F6',      // daha sakit mavi
-  dark: '#1E293B',         // tünd qara-mavi
-  light: '#94A3B8',        // açıq boz-mavi
-  background: '#F0F4FF',   // açıq mavi fond
+  primary: '#3B82F6',     
+  dark: '#1E293B',        
+  light: '#94A3B8',       
+  background: '#F0F4FF',  
   white: '#FFF',
 };
 

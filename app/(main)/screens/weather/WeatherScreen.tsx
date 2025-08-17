@@ -17,7 +17,7 @@ import { MapPinIcon } from "react-native-heroicons/solid";
 import { debounce } from "lodash";
 import * as Progress from "react-native-progress";
 import { fetchLocations, fetchWeatherForecast } from "@/api/weather";
-import { theme } from "../theme";
+import { theme } from "./index";
 
 // --- Types ---
 type LocationType = {
@@ -62,7 +62,7 @@ export default function WeatherScreen() {
   const [weather, setWeather] = useState<Weather | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // --- Fetch weather for a selected location ---
+  
   const handleLocation = (loc: LocationType) => {
     setLocations([]);
     toggleSearch(false);
@@ -73,7 +73,7 @@ export default function WeatherScreen() {
     });
   };
 
-  // --- Search for locations ---
+  
   const handleSearch = (value: string) => {
     if (value.length > 2) {
       fetchLocations({ cityName: value }).then((data) => {
@@ -84,7 +84,7 @@ export default function WeatherScreen() {
 
   const handleTextDebounce = useCallback(debounce(handleSearch, 1200), []);
 
-  // --- Fetch default weather data ---
+
   useEffect(() => {
     const fetchMyWeatherData = async () => {
       const cityName = "Baku";
@@ -102,7 +102,7 @@ export default function WeatherScreen() {
     <View style={{ flex: 1 }}>
       <StatusBar style="light" />
 
-      {/* Background Image */}
+      
       <Image
         source={require("../../../../assets/images/bg3.jpg")}
         style={{ ...StyleSheet.absoluteFillObject, resizeMode: "cover" }}
@@ -116,7 +116,7 @@ export default function WeatherScreen() {
       ) : (
         <SafeAreaView style={{ flex: 1 }}>
           <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-            {/* --- Search Bar --- */}
+           
             <View style={{ height: 60, paddingHorizontal: 16, position: "relative", zIndex: 50 }}>
               <View
                 style={{
@@ -154,7 +154,7 @@ export default function WeatherScreen() {
                 </TouchableOpacity>
               </View>
 
-              {/* Search results */}
+            
               {locations.length > 0 && showSearch && (
                 <View
                   style={{
@@ -191,27 +191,27 @@ export default function WeatherScreen() {
               )}
             </View>
 
-            {/* --- Weather Info --- */}
+           
             <View style={{ flex: 1, marginHorizontal: 16, justifyContent: "space-around", marginBottom: 8 }}>
               <Text style={{ color: "white", fontSize: 28, fontWeight: "bold", textAlign: "center" }}>
                 {location?.name}
               </Text>
               <Text style={{ color: "#d1d5db", fontSize: 18, textAlign: "center" }}>{location?.country}</Text>
 
-              {/* Weather icon */}
+           
               <View style={{ flexDirection: "row", justifyContent: "center", marginVertical: 8 }}>
                 {current?.condition?.icon && (
                   <Image source={{ uri: "https:" + current.condition.icon }} style={{ width: 208, height: 208 }} />
                 )}
               </View>
 
-              {/* Temperature */}
+              
               <View style={{ alignItems: "center", marginBottom: 16 }}>
                 <Text style={{ color: "white", fontSize: 60, fontWeight: "bold" }}>{current?.temp_c}°</Text>
                 <Text style={{ color: "white", fontSize: 24, letterSpacing: 2 }}>{current?.condition?.text}</Text>
               </View>
 
-              {/* Wind / Humidity / Sunrise */}
+             
               <View style={{ flexDirection: "row", justifyContent: "space-between", marginHorizontal: 16 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                   <Image source={require("../../../../assets/images/wind.png")} style={{ width: 24, height: 24 }} />
@@ -229,7 +229,7 @@ export default function WeatherScreen() {
                 </View>
               </View>
 
-              {/* Daily Forecast */}
+           
               <View style={{ marginBottom: 16 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", marginHorizontal: 20, marginBottom: 8 }}>
                   <CalendarDaysIcon size={22} color="white" />

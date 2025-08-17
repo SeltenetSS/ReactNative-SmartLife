@@ -1,10 +1,10 @@
 
-import React, { useState } from 'react';
-import { View, TextInput, TouchableOpacity, Text, Alert, StyleSheet, Keyboard } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
-import { addNote, Note } from '../../../../db/notes';
 import { Ionicons } from '@expo/vector-icons';
-import { addNotificationToHistory } from '../utils/notifications';
+import { Stack, useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Alert, Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { addNote, Note } from '../../../../db/notes';
+import { addNotificationToHistory } from '../../utils/notifications';
 
 export default function AddNoteScreen() {
   const [title, setTitle] = useState('');
@@ -29,7 +29,7 @@ export default function AddNoteScreen() {
     try {
       await addNote(newNote);
 
-      // Xatırlatma vaxtı varsa
+     
       if (reminder) {
         const [hours, minutes] = reminder.split(':').map(Number);
         const now = new Date();

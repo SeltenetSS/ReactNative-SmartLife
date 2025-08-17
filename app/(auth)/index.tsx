@@ -45,7 +45,7 @@ export default function LoginRegister() {
 
   return (
     <View style={styles.container}>
-      {/* Dalğalı background */}
+      
       <Svg height={height * 0.4} width={width} style={styles.wave}>
         <Path
           d={`M0 ${height * 0.2} Q${width / 2} ${height * 0.4}, ${width} ${height * 0.2} L${width} 0 L0 0 Z`}

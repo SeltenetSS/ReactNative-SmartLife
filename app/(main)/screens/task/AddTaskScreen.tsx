@@ -22,7 +22,7 @@ export default function AddTaskScreen() {
 
   return (
     <>
-      {/* 📌 Burada səhifə başlığını veririk */}
+    
       <Stack.Screen options={{ title: 'Tapşırıq əlavə et' }} />
       <View style={styles.container}>
         <Text style={styles.header}>Yeni Tapşırıq Əlavə Et</Text>

@@ -112,7 +112,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 export const UserProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null | undefined>(undefined);
 
-  // Mövcud istifadəçini yükləmək
+ 
   useEffect(() => {
     const loadUser = async () => {
       const savedUser = await AsyncStorage.getItem('currentUser');
@@ -122,7 +122,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     loadUser();
   }, []);
 
-  // Login funksiyası
+
   const login = async (username: string, password: string): Promise<boolean> => {
     const savedUsers = await AsyncStorage.getItem('users');
     if (!savedUsers) return false;
@@ -137,7 +137,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     return false;
   };
 
-  // Register funksiyası
+
   const register = async (username: string, password: string): Promise<{ success: boolean; message: string }> => {
     const savedUsers = await AsyncStorage.getItem('users');
     let users: User[] = savedUsers ? JSON.parse(savedUsers) : [];
@@ -156,7 +156,7 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
     return { success: true, message: 'Qeydiyyat uğurla tamamlandı' };
   };
 
-  // Logout funksiyası
+  
   const logout = async (): Promise<void> => {
     setUser(null);
     await AsyncStorage.removeItem('currentUser');
@@ -169,7 +169,6 @@ export const UserProvider = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-// Hook
 export const useUser = () => {
   const context = useContext(UserContext);
   if (!context) throw new Error('useUser yalnız UserProvider içində istifadə edilə bilər');

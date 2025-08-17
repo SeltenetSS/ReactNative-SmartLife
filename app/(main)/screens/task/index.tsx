@@ -3,8 +3,8 @@
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import TaskItem from '../../../components/task/TaskItem';
-import { deleteTask, getTasks, initDatabase, toggleComplete, updateTask } from '../../../db/tasks';
+import TaskItem from '../../../../components/task/TaskItem';
+import { deleteTask, getTasks, initDatabase, toggleComplete, updateTask } from '../../../../db/tasks';
 
 type Task = {
   id: number;
@@ -54,7 +54,7 @@ export default function TasksScreen() {
         <Text style={styles.header}>Tapşırıqlar</Text>
         <TouchableOpacity
           style={styles.addButton}
-          onPress={() => router.push('/(main)/task/screens/AddTaskScreen')}
+          onPress={() => router.push('/(main)/screens/task/AddTaskScreen')}
         >
           <Text style={styles.addButtonText}>+</Text>
         </TouchableOpacity>

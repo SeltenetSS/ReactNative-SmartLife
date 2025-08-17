@@ -1,39 +1,43 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-type SettingsContextType = {
+interface SettingsContextType {
   isDarkTheme: boolean;
   toggleTheme: () => void;
-  language: 'az' | 'en';
+  language: 'en' | 'az';
   toggleLanguage: () => void;
-};
+}
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
-export const SettingsProvider = ({ children }: { children: React.ReactNode }) => {
+export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const [language, setLanguage] = useState<'az' | 'en'>('az');
+  const [language, setLanguage] = useState<'en' | 'az'>('az');
 
   useEffect(() => {
     const loadSettings = async () => {
-      const savedTheme = await AsyncStorage.getItem('theme');
-      const savedLang = await AsyncStorage.getItem('language');
-      if (savedTheme) setIsDarkTheme(savedTheme === 'dark');
-      if (savedLang) setLanguage(savedLang as 'az' | 'en');
+      const theme = await AsyncStorage.getItem('theme');
+      const lang = await AsyncStorage.getItem('language');
+      if (theme) setIsDarkTheme(theme === 'dark');
+      if (lang) setLanguage(lang as 'en' | 'az');
     };
     loadSettings();
   }, []);
 
   const toggleTheme = async () => {
-    const newTheme = !isDarkTheme;
-    setIsDarkTheme(newTheme);
-    await AsyncStorage.setItem('theme', newTheme ? 'dark' : 'light');
+    setIsDarkTheme(prev => {
+      const newTheme = !prev;
+      AsyncStorage.setItem('theme', newTheme ? 'dark' : 'light');
+      return newTheme;
+    });
   };
 
   const toggleLanguage = async () => {
-    const newLang = language === 'az' ? 'en' : 'az';
-    setLanguage(newLang);
-    await AsyncStorage.setItem('language', newLang);
+    setLanguage(prev => {
+      const newLang = prev === 'en' ? 'az' : 'en';
+      AsyncStorage.setItem('language', newLang);
+      return newLang;
+    });
   };
 
   return (
@@ -45,6 +49,6 @@ export const SettingsProvider = ({ children }: { children: React.ReactNode }) =>
 
 export const useSettings = () => {
   const context = useContext(SettingsContext);
-  if (!context) throw new Error('useSettings yalnız SettingsProvider içində istifadə edilə bilər');
+  if (!context) throw new Error('useSettings must be used within SettingsProvider');
   return context;
 };

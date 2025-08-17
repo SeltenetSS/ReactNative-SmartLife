@@ -1,15 +1,31 @@
 // constants/strings.ts
 export const strings = {
   az: {
-    theme: "Tema",
-    language: "Dil",
-    logout: "Çıxış",
-    settings: "Ayarlar", // <-- buranı əlavə edin
+    theme: 'Tema',
+    language: 'Dil',
+    logout: 'Çıxış',
+    settings: 'Ayarlar',
+    welcome: 'Salam',
+    dailyManagement: 'Gündəlik həyatını idarə et',
+    home: 'Ana Səhifə',
+    tasks: 'Tapşırıqlar',
+    notes: 'Qeydlər',
+    weather: 'Hava Proqnozu',
+    news: 'Xəbərlər',
+    profile: 'Profil',
   },
   en: {
-    theme: "Theme",
-    language: "Language",
-    logout: "Logout",
-    settings: "Settings", // <-- buranı əlavə edin
-  }
+    theme: 'Theme',
+    language: 'Language',
+    logout: 'Logout',
+    settings: 'Settings',
+    welcome: 'Welcome',
+    dailyManagement: 'Manage your daily life',
+    home: 'Home',
+    tasks: 'Tasks',
+    notes: 'Notes',
+    weather: 'Weather',
+    news: 'News',
+    profile: 'Profile',
+  },
 };

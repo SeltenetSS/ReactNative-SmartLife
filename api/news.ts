@@ -1,4 +1,4 @@
-// app/(main)/news/services.ts
+
 export interface Article {
   title: string;
   description: string;
@@ -9,7 +9,7 @@ export interface Article {
   source: { name: string };
 }
 
-const API_KEY = "ace65743a69914cb23e801867a07271d"; // burda öz tokenini yaz
+const API_KEY = "ace65743a69914cb23e801867a07271d"; 
 const ENDPOINT = "https://gnews.io/api/v4/top-headlines";
 
 export async function fetchNews(): Promise<Article[]> {

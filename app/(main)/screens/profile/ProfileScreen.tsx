@@ -4,14 +4,14 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
-import { useUser } from '../../../contexts/UserContext';
+import { useUser } from '../../../../contexts/UserContext';
 
 export default function ProfileScreen() {
   const { user, setUser } = useUser();
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [avatar, setAvatar] = useState<string | undefined>(undefined); // undefined ilə uyğundur
+  const [avatar, setAvatar] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     loadProfile();
@@ -45,13 +45,13 @@ export default function ProfileScreen() {
     const profileData = { 
       firstName, 
       lastName, 
-      avatar: avatar // artıq string | undefined ilə uyğundur
+      avatar: avatar 
     };
 
     try {
       await AsyncStorage.setItem('profile', JSON.stringify(profileData));
 
-      // user mövcuddur deyə TypeScript xəbərdarlıq verməyəcək
+    
       setUser({
         ...user,
         profile: profileData,

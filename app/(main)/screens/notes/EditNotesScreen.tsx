@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { View, TextInput, TouchableOpacity, Text, Alert, StyleSheet, Keyboard } from 'react-native';
-import { Stack, useRouter, useLocalSearchParams } from 'expo-router';
-import { getNotes, updateNote, Note } from '../../../../db/notes';
 import { Ionicons } from '@expo/vector-icons';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { Alert, Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { getNotes, updateNote } from '../../../../db/notes';
 
 export default function EditNoteScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();

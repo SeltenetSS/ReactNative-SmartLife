@@ -1,77 +1,80 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { useUser } from '../../contexts/UserContext';
+import { useSettings } from '../../contexts/SettingsContext';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { strings } from '../../constants/strings';
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 60) / 2;
 
-const COLORS = {
-  primary: '#3B82F6',
-  dark: '#1E293B',
-  light: '#94A3B8',
-  background: '#F0F4FF',
-};
-
-// Burada router-in qəbul etdiyi route-lar və icon-lar union tipi kimi verilir:
 type ModuleRoute = 
   | '/(main)/task'
-  | '/(main)/notes/screens/NotesListScreen'
+  | '/(main)/screens/notes/NotesListScreen'
   | '/(main)/weather/screens/WeatherScreen'
-  | '/(main)/news';
+  | '/(main)/screens/news/NewListScreen';
 
-type IoniconName = 
-  | 'checkmark-done-outline' 
-  | 'create-outline' 
-  | 'cloud-outline' 
-  | 'newspaper-outline';
+type IoniconName = 'checkmark-done-outline' | 'create-outline' | 'cloud-outline' | 'newspaper-outline';
 
-const modules: { title: string; route: ModuleRoute; icon: IoniconName }[] = [
-  { title: 'Tapşırıqlar', route: '/(main)/task', icon: 'checkmark-done-outline' },
-  { title: 'Qeydlər', route: '/(main)/notes/screens/NotesListScreen', icon: 'create-outline' },
-  { title: 'Hava', route: '/(main)/weather/screens/WeatherScreen', icon: 'cloud-outline' },
-  { title: 'Xəbərlər', route: '/(main)/news', icon: 'newspaper-outline' },
+const modules: { titleKey: keyof typeof strings['az']; route: ModuleRoute; icon: IoniconName }[] = [
+  { titleKey: 'tasks', route: '/(main)/task', icon: 'checkmark-done-outline' },
+  { titleKey: 'notes', route: '/(main)/screens/notes/NotesListScreen', icon: 'create-outline' },
+  { titleKey: 'weather', route: '/(main)/weather/screens/WeatherScreen', icon: 'cloud-outline' },
+  { titleKey: 'news', route: '/(main)/screens/news/NewListScreen', icon: 'newspaper-outline' },
 ];
 
 export default function Home() {
   const { user, logout } = useUser();
+  const { isDarkTheme, language } = useSettings();
   const router = useRouter();
 
   React.useEffect(() => {
-    if (!user) {
-      router.replace('/(auth)');
-    }
+    if (!user) router.replace('/(auth)');
   }, [user]);
+
+  if (!user) return null;
+
+  const dynamicColors = {
+    primary: '#3B82F6',
+    dark: isDarkTheme ? '#fff' : '#1E293B',
+    light: isDarkTheme ? '#94A3B8' : '#94A3B8',
+    background: isDarkTheme ? '#121212' : '#F0F4FF',
+    cardBackground: isDarkTheme ? '#1E293B' : '#FFFFFF',
+  };
 
   const handleLogout = () => {
     logout();
     router.replace('/(auth)');
   };
 
-  if (!user) return null;
-
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: dynamicColors.background }]}>
       <View style={styles.header}>
-        <Text style={styles.greeting}>Salam, {user.username} 👋</Text>
+        <Text style={[styles.greeting, { color: dynamicColors.dark }]}>
+          {strings[language].welcome}, {user.username} 👋
+        </Text>
         <TouchableOpacity onPress={handleLogout}>
-          <Ionicons name="log-out-outline" size={28} color={COLORS.dark} />
+          <Ionicons name="log-out-outline" size={28} color={dynamicColors.dark} />
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.subtitle}>Gündəlik həyatını idarə et</Text>
+      <Text style={[styles.subtitle, { color: dynamicColors.light }]}>
+        {strings[language].dailyManagement}
+      </Text>
 
       <View style={styles.cardsContainer}>
-        {modules.map((mod) => (
+        {modules.map(mod => (
           <TouchableOpacity
             key={mod.route}
-            style={styles.card}
+            style={[styles.card, { backgroundColor: dynamicColors.cardBackground }]}
             activeOpacity={0.85}
-            onPress={() => router.push(mod.route as any) }
+            onPress={() => router.push(mod.route as any)}
           >
-            <Ionicons name={mod.icon} size={36} color={COLORS.primary} />
-            <Text style={styles.cardTitle}>{mod.title}</Text>
+            <Ionicons name={mod.icon} size={36} color={dynamicColors.primary} />
+            <Text style={[styles.cardTitle, { color: dynamicColors.dark }]}>
+              {strings[language][mod.titleKey]}
+            </Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -80,51 +83,11 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-    paddingHorizontal: 20,
-    paddingTop: 40,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 15,
-  },
-  greeting: {
-    fontSize: 26,
-    fontWeight: '700',
-    color: COLORS.dark,
-  },
-  subtitle: {
-    fontSize: 17,
-    color: COLORS.light,
-    marginBottom: 25,
-  },
-  cardsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-  },
-  card: {
-    width: CARD_WIDTH,
-    height: CARD_WIDTH,
-    borderRadius: 20,
-    marginBottom: 20,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: COLORS.dark,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: COLORS.dark,
-    marginTop: 12,
-  },
+  container: { flex: 1, paddingHorizontal: 20, paddingTop: 40 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },
+  greeting: { fontSize: 26, fontWeight: '700' },
+  subtitle: { fontSize: 17, marginBottom: 25 },
+  cardsContainer: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  card: { width: CARD_WIDTH, height: CARD_WIDTH, borderRadius: 20, marginBottom: 20, justifyContent: 'center', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 8 },
+  cardTitle: { fontSize: 18, fontWeight: '600', marginTop: 12 },
 });

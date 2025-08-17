@@ -1,8 +1,8 @@
-import React, { useState, useCallback } from 'react';
-import { View, FlatList, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useFocusEffect, useRouter, Stack } from 'expo-router';
-import { getNotes, deleteNote, Note } from '../../../../db/notes';
+import { Stack, useFocusEffect, useRouter } from 'expo-router';
+import React, { useCallback, useState } from 'react';
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import NoteItem from '../../../../components/notes/NoteItem';
+import { deleteNote, getNotes, Note } from '../../../../db/notes';
 
 export default function NotesListScreen() {
   const [notes, setNotes] = useState<Note[]>([]);
@@ -10,7 +10,7 @@ export default function NotesListScreen() {
 
   const loadNotes = async () => {
     const all = await getNotes();
-    setNotes(all.reverse()); // son əlavə olunan ilk görünür
+    setNotes(all.reverse()); 
   };
 
   useFocusEffect(
@@ -31,7 +31,7 @@ export default function NotesListScreen() {
         <Text style={styles.header}>Qeydlər</Text>
       <TouchableOpacity
   style={styles.addButton}
-  onPress={() => router.push('/(main)/notes/screens/AddNoteScreen')}
+  onPress={() => router.push('/(main)/screens/notes/AddNoteScreen')}
 >
   <Text style={styles.addButtonText}>+</Text>
 </TouchableOpacity>
@@ -44,7 +44,7 @@ export default function NotesListScreen() {
         renderItem={({ item }) => (
           <NoteItem
             note={item}
-            onPress={() => router.push({ pathname: '/(main)/notes/screens/NoteDetailModal', params: { id: item.id } })}
+            onPress={() => router.push({ pathname: '/(main)/screens/notes/NoteDetailModal', params: { id: item.id } })}
             onDelete={() => handleDelete(item.id)}
           />
         )}

@@ -58,7 +58,7 @@ export default function Register() {
 
   return (
     <View style={styles.container}>
-      {/* Üst dalğa */}
+      
       <Svg
         width={width}
         height={150}
@@ -119,7 +119,7 @@ export default function Register() {
         </TouchableOpacity>
       </View>
 
-      {/* Alt dalğa */}
+    
       <Svg
         width={width}
         height={120}
