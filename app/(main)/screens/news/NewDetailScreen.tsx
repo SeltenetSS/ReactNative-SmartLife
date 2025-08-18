@@ -1,17 +1,20 @@
 import React from "react";
-import { View, Text, Image, ScrollView, StyleSheet, Linking, TouchableOpacity } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { View, Text, Image, ScrollView, StyleSheet, Linking } from "react-native";
+import { Stack, useRouter, useLocalSearchParams } from "expo-router";
 import moment from "moment";
 import { useSettings } from "../../../../contexts/SettingsContext";
 import { Ionicons } from "@expo/vector-icons";
+import { strings } from "../../../../constants/strings";
 
 export default function NewsDetailScreen() {
   const { article } = useLocalSearchParams();
   const news = JSON.parse(article as string);
   const router = useRouter();
-  const { isDarkTheme } = useSettings();
+  const { isDarkTheme, language } = useSettings();
+  const t = strings[language];
+
   const params = useLocalSearchParams();
-const fromList = params.fromList === 'true';
+  const fromList = params.fromList === 'true';
 
   const dynamicColors = {
     background: isDarkTheme ? "#121212" : "#fff",
@@ -24,36 +27,48 @@ const fromList = params.fromList === 'true';
   return (
     <ScrollView style={[styles.container, { backgroundColor: dynamicColors.background }]}>
       
-
-
-<TouchableOpacity
-  style={styles.backButton}
-  onPress={() => {
-    if (fromList) {
-      router.back(); 
-    } else {
-      router.push('/(main)/home'); 
-    }
-  }}
->
-  <Ionicons name="arrow-back" size={28} color={dynamicColors.icon} />
-</TouchableOpacity>
-
-
+     
+      <Stack.Screen
+        options={{
+          title: t.news,
+          headerBackVisible: false,
+          headerLeft: () => (
+            <Ionicons
+              name="arrow-back"
+              size={28}
+              color={dynamicColors.icon}
+              style={{ marginLeft: 10 }}
+              onPress={() => {
+                if (fromList) {
+                  router.back();
+                } else {
+                  router.push('/(main)/home');
+                }
+              }}
+            />
+          ),
+        }}
+      />
 
       <Image source={{ uri: news.image }} style={styles.image} />
       <Text style={[styles.title, { color: dynamicColors.text }]}>{news.title}</Text>
-      <Text style={[styles.date, { color: dynamicColors.secondaryText }]}>{moment(news.publishedAt).format("LLL")}</Text>
+      <Text style={[styles.date, { color: dynamicColors.secondaryText }]}>
+        {moment(news.publishedAt).format("LLL")}
+      </Text>
       <Text style={[styles.description, { color: dynamicColors.text }]}>{news.description}</Text>
       <Text style={[styles.content, { color: dynamicColors.text }]}>{news.content}</Text>
-      <Text style={[styles.link, { color: dynamicColors.link }]} onPress={() => Linking.openURL(news.url)}>Read more...</Text>
+      <Text
+        style={[styles.link, { color: dynamicColors.link }]}
+        onPress={() => Linking.openURL(news.url)}
+      >
+        Read more...
+      </Text>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 10 },
-  backButton: { marginBottom: 10 },
   image: { width: "100%", height: 250, borderRadius: 12, marginBottom: 15 },
   title: { fontSize: 20, fontWeight: "bold", marginBottom: 10 },
   date: { fontSize: 12, marginBottom: 15 },

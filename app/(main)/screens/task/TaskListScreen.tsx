@@ -1,10 +1,11 @@
-
-
 import { Stack, useFocusEffect, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import TaskItem from '../../../../components/task/TaskItem';
 import { deleteTask, getTasks, initDatabase, toggleComplete, updateTask } from '../../../../db/tasks';
+import { useSettings } from '../../../../contexts/SettingsContext';
+import { strings } from '../../../../constants/strings';
+import { Ionicons } from '@expo/vector-icons';
 
 type Task = {
   id: number;
@@ -15,7 +16,13 @@ type Task = {
 export default function TasksScreen() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const router = useRouter();
+  const { language, isDarkTheme } = useSettings();
 
+  const COLORS = {
+    background: isDarkTheme ? '#121212' : '#F0F4FF',
+    headerText: isDarkTheme ? '#fff' : '#1E293B',
+    emptyText: isDarkTheme ? '#94A3B8' : '#94A3B8',
+  };
 
   useFocusEffect(
     React.useCallback(() => {
@@ -48,15 +55,26 @@ export default function TasksScreen() {
   };
 
   return (
-  <View style={styles.container}>
-      <Stack.Screen options={{ title: 'Tapşırıqlar' }} />
+    <View style={[styles.container, { backgroundColor: COLORS.background }]}>
+      <Stack.Screen
+        options={{
+          title: strings[language].tasks,
+          headerBackVisible: false,
+          headerLeft: () => (
+            <TouchableOpacity onPress={() => router.back()} style={{ marginLeft: 10 }}>
+              <Ionicons name="arrow-back" size={24} color={COLORS.headerText} />
+            </TouchableOpacity>
+          ),
+        }}
+      />
+
       <View style={styles.headerContainer}>
-        <Text style={styles.header}>Tapşırıqlar</Text>
+        <Text style={[styles.header, { color: COLORS.headerText }]}>{strings[language].tasks}</Text>
         <TouchableOpacity
           style={styles.addButton}
           onPress={() => router.push('/(main)/screens/task/AddTaskScreen')}
         >
-          <Text style={styles.addButtonText}>+</Text>
+          <Ionicons name="add" size={28} color="#fff" />
         </TouchableOpacity>
       </View>
 
@@ -71,18 +89,22 @@ export default function TasksScreen() {
             onToggle={handleToggle}
             onDelete={handleDelete}
             onEditSave={handleEditSave}
+            deleteIcon={<Ionicons name="trash-outline" size={24} color="#FF3B30" />}
+            editIcon={<Ionicons name="create-outline" size={24} color="#3B82F6" />}
+            language={language}
+            strings={strings[language]}
           />
         )}
-        ListEmptyComponent={<Text style={styles.emptyText}>Tapşırıq yoxdur</Text>}
+        ListEmptyComponent={<Text style={[styles.emptyText, { color: COLORS.emptyText }]}>{strings[language].noNotes}</Text>}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: '#F0F4FF' },
+  container: { flex: 1, padding: 20 },
   headerContainer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },
-  header: { fontSize: 28, fontWeight: '700', color: '#1E293B' },
+  header: { fontSize: 28, fontWeight: '700' },
   addButton: {
     backgroundColor: '#3B82F6',
     borderRadius: 24,
@@ -91,6 +113,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  addButtonText: { color: '#fff', fontSize: 28, fontWeight: '700' },
-  emptyText: { textAlign: 'center', marginTop: 40, color: '#94A3B8', fontSize: 18 },
+  emptyText: { textAlign: 'center', marginTop: 40, fontSize: 18 },
 });

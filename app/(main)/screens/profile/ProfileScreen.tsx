@@ -5,10 +5,16 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
 import { useUser } from '../../../../contexts/UserContext';
+import { Stack, useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { useSettings } from '../../../../contexts/SettingsContext';
+import { strings } from '../../../../constants/strings';
+
 
 export default function ProfileScreen() {
   const { user, setUser } = useUser();
-
+  const { language } = useSettings();
+  const router = useRouter();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [avatar, setAvatar] = useState<string | undefined>(undefined);
@@ -33,32 +39,19 @@ export default function ProfileScreen() {
 
   const saveProfile = async () => {
     if (!firstName || !lastName) {
-      Alert.alert('Xəta', 'Ad və soyad boş ola bilməz');
+      Alert.alert(strings[language].error, 'Ad və soyad boş ola bilməz');
       return;
     }
 
     if (!user) {
-      Alert.alert('Xəta', 'İstifadəçi mövcud deyil');
+      Alert.alert(strings[language].error, 'İstifadəçi mövcud deyil');
       return;
     }
 
-    const profileData = { 
-      firstName, 
-      lastName, 
-      avatar: avatar 
-    };
-
+    const profileData = { firstName, lastName, avatar };
     try {
       await AsyncStorage.setItem('profile', JSON.stringify(profileData));
-
-    
-      setUser({
-        ...user,
-        profile: profileData,
-        username: user.username,
-        password: user.password
-      });
-
+      setUser({ ...user, profile: profileData, username: user.username, password: user.password });
       Alert.alert('Uğurlu', 'Profiliniz yadda saxlanıldı');
     } catch (error) {
       console.log('Profile save error:', error);
@@ -68,7 +61,7 @@ export default function ProfileScreen() {
   const pickAvatar = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert('Xəta', 'Fotoqraf icazəsi verilməyib');
+      Alert.alert(strings[language].error, 'Fotoqraf icazəsi verilməyib');
       return;
     }
 
@@ -86,6 +79,19 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.container}>
+      <Stack.Screen
+        options={{
+          title: strings[language].profile,
+          headerBackVisible: false,
+          headerLeft: () => (
+            <TouchableOpacity onPress={() => router.back()} style={{ marginLeft: 10 }}>
+              <Ionicons name="arrow-back" size={24} color="#000" />
+            </TouchableOpacity>
+          ),
+        }}
+      />
+
+     
       <TouchableOpacity onPress={pickAvatar}>
         {avatar ? (
           <Image source={{ uri: avatar }} style={styles.avatar} />
@@ -98,19 +104,19 @@ export default function ProfileScreen() {
 
       <TextInput
         style={styles.input}
-        placeholder="Ad"
+        placeholder={strings[language].firstNamePlaceholder} 
         value={firstName}
         onChangeText={setFirstName}
       />
       <TextInput
         style={styles.input}
-        placeholder="Soyad"
+        placeholder={strings[language].lastNamePlaceholder}
         value={lastName}
         onChangeText={setLastName}
       />
 
       <TouchableOpacity style={styles.button} onPress={saveProfile}>
-        <Text style={styles.buttonText}>Yadda saxla</Text>
+        <Text style={styles.buttonText}>{strings[language].saveProfile}</Text>
       </TouchableOpacity>
     </View>
   );

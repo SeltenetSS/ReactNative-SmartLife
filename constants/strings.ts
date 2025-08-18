@@ -1,4 +1,6 @@
-// constants/strings.ts
+
+
+
 export const strings = {
   az: {
     theme: 'Tema',
@@ -13,6 +15,43 @@ export const strings = {
     weather: 'Hava Proqnozu',
     news: 'Xəbərlər',
     profile: 'Profil',
+    firstNamePlaceholder: 'Ad',
+    lastNamePlaceholder: 'Soyad',
+    saveProfile: 'Yadda saxla',
+    back: 'Geri',
+    addTask: 'Əlavə et',
+    editTask: 'Düzəliş et',
+    deleteTask: 'Sil',
+
+    
+    addNote: 'Qeyd əlavə et',
+    editNote: 'Qeydi düzəlt',
+    noteDetails: 'Qeyd Detalları',
+    title: 'Başlıq',
+    content: 'Məzmun',
+    reminder: 'Xatırlatma vaxtı (HH:MM)',
+    add: 'Əlavə et',
+    update: 'Yenilə',
+    delete: 'Sil',
+    close: 'Bağla',
+    noNotes: 'Qeyd yoxdur',
+    noteNotFound: 'Qeyd tapılmadı',
+    confirmDelete: 'Bu qeydi silmək istədiyinizə əminsiniz?',
+    cancel: 'İmtina',
+    successAdd: 'Qeyd əlavə edildi',
+    successUpdate: 'Qeyd yeniləndi',
+    error: 'Xəta',
+    emptyTitle: 'Başlıq boş ola bilməz',
+    noNotifications: 'Bildiriş yoxdur',
+    notifications: 'Bildirişlər',
+
+      drawerTitle: 'Hava durumu',
+      searchCity: 'Şəhər axtar',
+      dailyForecast: 'Gündəlik proqnoz',
+         confirmLogout: 'Çıxmaq istədiyinizə əminsiniz?',
+    logoutYes: 'Bəli',
+    logoutNo: 'Xeyr',
+   
   },
   en: {
     theme: 'Theme',
@@ -27,5 +66,41 @@ export const strings = {
     weather: 'Weather',
     news: 'News',
     profile: 'Profile',
-  },
+    firstNamePlaceholder: 'First Name',
+    lastNamePlaceholder: 'Last Name',
+    saveProfile: 'Save',
+    back: 'Back',
+    addTask: 'Add',
+    editTask: 'Edit',
+    deleteTask: 'Delete',
+
+    addNote: 'Add Note',
+    editNote: 'Edit Note',
+    noteDetails: 'Note Details',
+    title: 'Title',
+    content: 'Content',
+    reminder: 'Reminder time (HH:MM)',
+    add: 'Add',
+    update: 'Update',
+    delete: 'Delete',
+    close: 'Close',
+    noNotes: 'No notes',
+    noteNotFound: 'Note not found',
+    confirmDelete: 'Are you sure you want to delete this note?',
+    cancel: 'Cancel',
+    successAdd: 'Note added successfully',
+    successUpdate: 'Note updated successfully',
+    error: 'Error',
+    emptyTitle: 'Title cannot be empty',
+    noNotifications: 'No notifications',
+    notifications: 'Notifications',
+
+      drawerTitle: 'Weather',
+      searchCity: 'Search city',
+      dailyForecast: 'Daily forecast',
+     confirmLogout: 'Are you sure you want to logout?',
+    logoutYes: 'Yes',
+    logoutNo: 'No',
+  }
 };
+

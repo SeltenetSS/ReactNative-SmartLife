@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Dimensions, Alert } from 'react-native';
 import { useUser } from '../../contexts/UserContext';
 import { useSettings } from '../../contexts/SettingsContext';
 import { useRouter } from 'expo-router';
@@ -10,17 +10,17 @@ const { width } = Dimensions.get('window');
 const CARD_WIDTH = (width - 60) / 2;
 
 type ModuleRoute = 
-  | '/(main)/task'
+  | '/(main)/screens/task/TaskListScreen'
   | '/(main)/screens/notes/NotesListScreen'
-  | '/(main)/weather/screens/WeatherScreen'
+  | '/(main)/screens/weather/WeatherScreen'
   | '/(main)/screens/news/NewListScreen';
 
 type IoniconName = 'checkmark-done-outline' | 'create-outline' | 'cloud-outline' | 'newspaper-outline';
 
 const modules: { titleKey: keyof typeof strings['az']; route: ModuleRoute; icon: IoniconName }[] = [
-  { titleKey: 'tasks', route: '/(main)/task', icon: 'checkmark-done-outline' },
+  { titleKey: 'tasks', route: '/(main)/screens/task/TaskListScreen', icon: 'checkmark-done-outline' },
   { titleKey: 'notes', route: '/(main)/screens/notes/NotesListScreen', icon: 'create-outline' },
-  { titleKey: 'weather', route: '/(main)/weather/screens/WeatherScreen', icon: 'cloud-outline' },
+  { titleKey: 'weather', route: '/(main)/screens/weather/WeatherScreen', icon: 'cloud-outline' },
   { titleKey: 'news', route: '/(main)/screens/news/NewListScreen', icon: 'newspaper-outline' },
 ];
 
@@ -43,10 +43,28 @@ export default function Home() {
     cardBackground: isDarkTheme ? '#1E293B' : '#FFFFFF',
   };
 
-  const handleLogout = () => {
-    logout();
-    router.replace('/(auth)');
-  };
+const handleLogout = () => {
+ 
+  Alert.alert(
+    strings[language].confirmLogout || "Çıxmaq istədiyinizə əminsiniz?",
+    "",
+    [
+      {
+        text: strings[language].cancel || "Xeyr",
+        style: "cancel",
+      },
+      {
+        text: strings[language].logout || "Bəli",
+        style: "destructive",
+        onPress: () => {
+          logout();
+          router.replace('/(auth)');
+        },
+      },
+    ]
+  );
+};
+
 
   return (
     <View style={[styles.container, { backgroundColor: dynamicColors.background }]}>
@@ -54,9 +72,10 @@ export default function Home() {
         <Text style={[styles.greeting, { color: dynamicColors.dark }]}>
           {strings[language].welcome}, {user.username} 👋
         </Text>
-        <TouchableOpacity onPress={handleLogout}>
-          <Ionicons name="log-out-outline" size={28} color={dynamicColors.dark} />
-        </TouchableOpacity>
+       <TouchableOpacity onPress={handleLogout}>
+  <Ionicons name="log-out-outline" size={28} color={dynamicColors.dark} />
+</TouchableOpacity>
+
       </View>
 
       <Text style={[styles.subtitle, { color: dynamicColors.light }]}>

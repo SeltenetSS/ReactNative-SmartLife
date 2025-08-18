@@ -38,3 +38,13 @@ export const getPastNotifications = async (): Promise<StoredNotification[]> => {
 export const clearPastNotifications = async () => {
   await AsyncStorage.removeItem(STORAGE_KEY);
 };
+export const deleteNotification = async (id: string) => {
+  try {
+    const existing = await AsyncStorage.getItem(STORAGE_KEY);
+    const parsed: StoredNotification[] = existing ? JSON.parse(existing) : [];
+    const filtered = parsed.filter(notif => notif.id !== id);
+    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+  } catch (err) {
+    console.error('Bildiriş silinə bilmədi', err);
+  }
+};
